@@ -4,3 +4,14 @@
 .games-page-hero{display:flex;flex-direction:column;align-items:center;gap:0.9rem;overflow:visible}
 .games-page-hero .section-label{margin-bottom:0}
 .games-page-hero .section-title{margin:0;line-height:1.2;overflow:visible;padding-top:0.15rem;color:var(--text);-webkit-text-fill-color:var(--text);background:none}
+
+/* Center the orphan last contact card in a 2-column grid.
+   The imported stylesheet collapses to 1 column below 576px
+   (minmax(250px) + 12px gap + 2rem container padding). */
+@media (min-width: 576px) {
+  .contact-links > .contact-link-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 12px) / 2);
+  }
+}
