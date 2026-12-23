@@ -1,6 +1,6 @@
 window.SUPPORT_LINKS = {
   BUY_ME_A_COFFEE_URL: "",
-  BINANCE_PAY_ID: "",
+  BINANCE_PAY_ID: "gtmauan@gmail.com",
   BINANCE_WALLET_ADDRESS: "",
   BINANCE_WALLET_NETWORK: "",
 };

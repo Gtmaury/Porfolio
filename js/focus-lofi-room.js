@@ -110,7 +110,7 @@
     if (payId || address) {
       const card = create('div', 'flr-card');
       card.appendChild(translated('h3', 'Donate in Binance', 'Donar con Binance'));
-      if (payId) card.appendChild(copyRow('Binance Pay ID', 'Binance Pay ID', payId));
+      if (payId) card.appendChild(copyRow('Binance Pay ID / Email', 'Binance Pay ID / Correo', payId));
       if (address) {
         card.appendChild(copyRow(
           'Wallet address' + (network ? ' · Network: ' + network : ''),
