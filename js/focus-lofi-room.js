@@ -91,63 +91,48 @@
   function renderSupport(mount) {
     const links = window.SUPPORT_LINKS || {};
     const value = (key) => String(links[key] || '').trim();
-    const coffeeUrl = value('BUY_ME_A_COFFEE_URL');
     const payId = value('BINANCE_PAY_ID');
     const qrUrl = value('BINANCE_PAY_QR_URL');
     const qrImage = value('BINANCE_PAY_QR_IMAGE');
     const address = value('BINANCE_WALLET_ADDRESS');
     const network = value('BINANCE_WALLET_NETWORK');
-    const hasBinance = payId || qrUrl || qrImage || address;
-    if (!coffeeUrl && !hasBinance) return;
+    if (!payId && !qrUrl && !qrImage && !address) return;
 
     const section = create('section', 'flr-support');
     section.id = 'support';
     section.appendChild(translated('h2', 'Support my work', 'Apoya mi trabajo'));
 
-    if (coffeeUrl) {
-      const card = create('div', 'flr-card');
-      const link = create('a', 'btn-primary');
-      link.href = coffeeUrl;
+    const card = create('div', 'flr-card');
+    card.appendChild(translated('h3', 'Buy me a coffee', 'Invítame un café'));
+    const labelled = (en, es, text) =>
+      copyRow(text, 'Copy', 'Copiar', translated('p', en, es, 'flr-field-label')).row;
+
+    if (qrImage) {
+      const img = create('img', 'flr-qr');
+      img.src = qrImage;
+      img.width = img.height = 200;
+      img.dataset.altEn = 'Binance Pay QR code to send a donation';
+      img.dataset.altEs = 'Código QR de Binance Pay para enviar una donación';
+      card.appendChild(img);
+    }
+    if (qrUrl) {
+      const link = translated('a', 'Open in Binance', 'Abrir en Binance', 'btn-primary');
+      link.href = qrUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Buy Me a Coffee';
-      card.appendChild(link);
-      section.appendChild(card);
+      const { row, code } = copyRow(qrUrl, 'Copy link', 'Copiar enlace', link);
+      code.hidden = true;
+      card.appendChild(row);
     }
-
-    if (hasBinance) {
-      const card = create('div', 'flr-card');
-      card.appendChild(translated('h3', 'Donate in Binance', 'Donar con Binance'));
-      const labelled = (en, es, text) =>
-        copyRow(text, 'Copy', 'Copiar', translated('p', en, es, 'flr-field-label')).row;
-
-      if (qrImage) {
-        const img = create('img', 'flr-qr');
-        img.src = qrImage;
-        img.width = img.height = 200;
-        img.dataset.altEn = 'Binance Pay QR code to send a donation';
-        img.dataset.altEs = 'Código QR de Binance Pay para enviar una donación';
-        card.appendChild(img);
-      }
-      if (qrUrl) {
-        const link = translated('a', 'Open in Binance', 'Abrir en Binance', 'btn-primary');
-        link.href = qrUrl;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        const { row, code } = copyRow(qrUrl, 'Copy link', 'Copiar enlace', link);
-        code.hidden = true;
-        card.appendChild(row);
-      }
-      if (payId) card.appendChild(labelled('Binance Pay ID / Email', 'Binance Pay ID / Correo', payId));
-      if (address) {
-        card.appendChild(labelled(
-          'Wallet address' + (network ? ' · Network: ' + network : ''),
-          'Dirección de billetera' + (network ? ' · Red: ' + network : ''),
-          address
-        ));
-      }
-      section.appendChild(card);
+    if (payId) card.appendChild(labelled('Binance Pay ID / Email', 'Binance Pay ID / Correo', payId));
+    if (address) {
+      card.appendChild(labelled(
+        'Wallet address' + (network ? ' · Network: ' + network : ''),
+        'Dirección de billetera' + (network ? ' · Red: ' + network : ''),
+        address
+      ));
     }
+    section.appendChild(card);
 
     mount.appendChild(section);
   }
