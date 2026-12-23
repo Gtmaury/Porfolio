@@ -112,9 +112,6 @@
             <span data-es="permiten acceder a la red y comprobar la conexión." data-en="allow network access and checking the connection.">allow network access and checking the connection.</span></li>
           <li><code>MODIFY_AUDIO_SETTINGS</code>:
             <span data-es="permite ajustar la configuración de audio para la reproducción." data-en="allows adjusting audio settings for playback.">allows adjusting audio settings for playback.</span></li>
-          <li><code>READ_EXTERNAL_STORAGE</code> / <code>WRITE_EXTERNAL_STORAGE</code>:
-            <span data-es="permiten acceder al almacenamiento compartido. La aplicación no tiene ninguna función que lea o escriba tus fotos o archivos."
-              data-en="allow access to shared storage. The app has no feature that reads or writes your photos or files.">allow access to shared storage. The app has no feature that reads or writes your photos or files.</span></li>
           <li><span data-es="Permisos de distintivos del icono" data-en="App icon badge permissions">App icon badge permissions</span> (<code>READ_APP_BADGE</code>
             <span data-es="y permisos específicos de cada lanzador):" data-en="and launcher-specific ones):">and launcher-specific ones):</span>
             <span data-es="vienen con el componente de notificaciones. La aplicación no pone ningún número en su icono." data-en="come with the notifications component. The app does not set a badge number.">come with the notifications component. The app does not set a badge number.</span></li>
@@ -127,8 +124,8 @@
           <li><code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>:
             <span data-es="permiso interno que protege los componentes de la propia aplicación." data-en="an internal permission that protects the app's own components.">an internal permission that protects the app's own components.</span></li>
         </ul>
-        <p data-es="La aplicación no solicita RECORD_AUDIO (micrófono) ni SYSTEM_ALERT_WINDOW (mostrar sobre otras aplicaciones): ambos están bloqueados. No usa la cámara, la ubicación ni los contactos."
-          data-en="The app does not request RECORD_AUDIO (microphone) or SYSTEM_ALERT_WINDOW (display over other apps): both are blocked. It does not use the camera, location, or contacts.">The app does not request RECORD_AUDIO (microphone) or SYSTEM_ALERT_WINDOW (display over other apps): both are blocked. It does not use the camera, location, or contacts.</p>
+        <p data-es="La aplicación no solicita permisos de almacenamiento. No solicita READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, RECORD_AUDIO (micrófono) ni SYSTEM_ALERT_WINDOW (mostrar sobre otras aplicaciones): todos están bloqueados. No usa la cámara, la ubicación ni los contactos."
+          data-en="The app does not request storage permissions. It does not request READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, RECORD_AUDIO (microphone), or SYSTEM_ALERT_WINDOW (display over other apps): all are blocked. It does not use the camera, location, or contacts.">The app does not request storage permissions. It does not request READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, RECORD_AUDIO (microphone), or SYSTEM_ALERT_WINDOW (display over other apps): all are blocked. It does not use the camera, location, or contacts.</p>
 
         <h2 data-es="Servicios de terceros" data-en="Third-party services">Third-party services</h2>
         <p data-es="No hay servicios de terceros integrados para rastrearte. Los enlaces opcionales de propinas en la web llevan a sitios externos que se rigen por sus propias políticas."
