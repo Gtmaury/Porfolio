@@ -25,6 +25,10 @@
   font-size: 1.05rem;
 }
 
+.flr-content > h3 {
+  margin: 1.5rem 0 0.5rem;
+}
+
 .flr-content p,
 .flr-content li {
   color: var(--muted);
