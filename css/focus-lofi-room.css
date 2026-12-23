@@ -85,6 +85,18 @@
   text-align: center;
 }
 
+/* The PNG has almost no margin of its own; the white padding is the quiet zone scanners need. */
+.flr-qr {
+  display: block;
+  width: 248px;
+  max-width: 100%;
+  height: auto;
+  margin: 1.25rem auto 0;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+}
+
 .flr-field {
   display: flex;
   flex-wrap: wrap;
