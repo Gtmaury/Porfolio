@@ -17,7 +17,7 @@
     rel="stylesheet" />
   <link rel="icon" type="image/png" href="img/favicon.png" />
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=63.0" />
+  <link rel="stylesheet" href="css/style.css?v=67.0" />
   <script>
     (function () {
       var t = localStorage.getItem('portfolio-theme');
@@ -30,7 +30,7 @@
       }
     })();
   </script>
-  <script src="js/main.js?v=63.0" defer></script>
+  <script src="js/main.js?v=67.0" defer></script>
 </head>
 
 <body>
@@ -214,7 +214,14 @@
           </div>
         </div>
 
-        <span class="id-flip-hint" data-es="Arrastra · Clic para girar" data-en="Drag to swing · Click to flip">Drag to swing · Click to flip</span>
+        <!-- Subtle flanking grip chevrons signaling physical drag -->
+        <span class="badge-drag-chevron left" aria-hidden="true">‹</span>
+        <span class="badge-drag-chevron right" aria-hidden="true">›</span>
+
+        <div class="id-flip-hint" id="id-flip-hint">
+          <span class="hint-icon" aria-hidden="true">⇄</span>
+          <span class="hint-text" data-es="Arrástrame · Clic para girar" data-en="Drag to swing · Click to flip">Drag to swing · Click to flip</span>
+        </div>
       </div>
     </div>
 
@@ -279,12 +286,23 @@
       </a>
 
       <div class="accent-dock" role="group" aria-label="Choose accent color">
-        <span class="accent-dock-label" data-es="Acento" data-en="Accent">Accent</span>
+        <div class="accent-dock-head">
+          <span class="accent-dock-label" data-es="Acento" data-en="Accent">Accent</span>
+          <span class="accent-active-name" id="accent-active-name">Cobalt</span>
+        </div>
         <div class="accent-swatches">
-          <button type="button" class="accent-swatch is-active" data-accent="cobalt" aria-label="Cobalt accent" title="Cobalt"></button>
-          <button type="button" class="accent-swatch" data-accent="coral" aria-label="Coral accent" title="Coral"></button>
-          <button type="button" class="accent-swatch" data-accent="emerald" aria-label="Emerald accent" title="Emerald"></button>
-          <button type="button" class="accent-swatch" data-accent="amber" aria-label="Amber accent" title="Amber"></button>
+          <button type="button" class="accent-swatch is-active" data-accent="cobalt" data-label="Cobalt" aria-label="Cobalt accent" title="Cobalt">
+            <span class="swatch-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="accent-swatch" data-accent="coral" data-label="Coral" aria-label="Coral accent" title="Coral">
+            <span class="swatch-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="accent-swatch" data-accent="emerald" data-label="Emerald" aria-label="Emerald accent" title="Emerald">
+            <span class="swatch-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="accent-swatch" data-accent="amber" data-label="Amber" aria-label="Amber accent" title="Amber">
+            <span class="swatch-check" aria-hidden="true"></span>
+          </button>
         </div>
       </div>
     </div>

@@ -112,16 +112,19 @@ function toggleTheme(event) {
   if (!swatches.length) return;
 
   function applyAccent(name, announce = false) {
-    if (!name || name === 'cobalt') {
+    const cleanName = name || 'cobalt';
+    if (cleanName === 'cobalt') {
       document.documentElement.removeAttribute('data-accent');
       localStorage.setItem('portfolio-accent', 'cobalt');
     } else {
-      document.documentElement.setAttribute('data-accent', name);
-      localStorage.setItem('portfolio-accent', name);
+      document.documentElement.setAttribute('data-accent', cleanName);
+      localStorage.setItem('portfolio-accent', cleanName);
     }
-    swatches.forEach((s) => s.classList.toggle('is-active', s.dataset.accent === (name || 'cobalt')));
+    swatches.forEach((s) => s.classList.toggle('is-active', s.dataset.accent === cleanName));
+    const label = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+    const activeNameEl = document.getElementById('accent-active-name');
+    if (activeNameEl) activeNameEl.textContent = label;
     if (announce) {
-      const label = name.charAt(0).toUpperCase() + name.slice(1);
       showToast(lang === 'es' ? `Acento: ${label}` : `Accent: ${label}`);
     }
   }
@@ -240,11 +243,13 @@ document.querySelectorAll('[data-open-vesper="true"]').forEach((el) => {
   const closeNav = () => {
     nav.classList.remove('nav-open');
     toggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('modal-open');
   };
 
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('nav-open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('modal-open', open);
   });
 
   links.querySelectorAll('a').forEach((link) => {
@@ -376,6 +381,10 @@ document.querySelectorAll('.view-btn').forEach((btn) => {
     document.querySelectorAll('.view-btn').forEach((b) => b.classList.remove('is-active'));
     btn.classList.add('is-active');
     if (projectsGrid) projectsGrid.classList.toggle('is-list', activeView === 'list');
+    // Immediately reveal all visible cards so switching to compact Index mode leaves ZERO blank gaps!
+    projectCards.forEach((c) => {
+      if (!c.classList.contains('is-hidden')) c.classList.add('visible');
+    });
     if (hoverPreview && activeView !== 'list') hoverPreview.classList.remove('is-visible');
   });
 });
@@ -625,12 +634,12 @@ document.addEventListener('keydown', (e) => {
   let anchorLeft = { x: width * 0.5 - 92, y: -14 };
   let anchorRight = { x: width * 0.5 + 92, y: -14 };
 
-  // Badge clasp pivot state (gentle calm starting offset)
-  let px = rest.x + (prefersReduced ? 0 : 48);
+  // Gentle noticeable breeze + welcoming initial sway so users immediately see it moves!
+  let px = rest.x + (prefersReduced ? 0 : 62);
   let py = rest.y - (prefersReduced ? 0 : 12);
   let vx = 0;
   let vy = 0;
-  let angle = prefersReduced ? 0 : -0.075;
+  let angle = prefersReduced ? 0 : -0.10;
   let angVel = 0;
   let smoothSheen = 0;
 
@@ -652,20 +661,47 @@ document.addEventListener('keydown', (e) => {
   function measure() {
     width = stage.clientWidth;
     height = stage.clientHeight;
-    badgeW = badge.offsetWidth || 280;
+    badgeW = badge.offsetWidth || 240;
 
-    const spread = Math.min(118, Math.max(66, width * 0.09));
+    const badgeH = badge.offsetHeight || (badgeW * 1.355 + 42);
+    const isStacked = width <= 860;
+
+    // Dynamically measure hero corners & bottom wordmark so the badge NEVER collides at ANY viewport size!
+    const stageRect = stage.getBoundingClientRect();
+    const cornersEl = document.querySelector('.hero-corners');
+    const wordmarkEl = document.querySelector('.hero-wordmark-wrap');
+    const cornersBottom = cornersEl ? Math.max(0, cornersEl.getBoundingClientRect().bottom - stageRect.top) : 140;
+    const wordmarkTop = wordmarkEl ? (wordmarkEl.getBoundingClientRect().top - stageRect.top) : (height - 110);
+
+    const spread = Math.min(108, Math.max(54, width * 0.08));
     anchorLeft = { x: width * 0.5 - spread, y: -14 };
     anchorRight = { x: width * 0.5 + spread, y: -14 };
 
-    const isMobile = width <= 768;
-    rest = {
-      x: width * 0.5,
-      y: isMobile ? Math.max(210, height * 0.30) : Math.max(185, Math.min(height * 0.295, 255))
-    };
+    let restY;
+    if (isStacked) {
+      // Mobile/tablet: place clasp strictly BELOW stacked hero text with generous breathing room
+      const minBelowText = cornersBottom + 44;
+      const maxAboveWordmark = wordmarkTop - badgeH - 36;
+      if (maxAboveWordmark >= minBelowText) {
+        restY = minBelowText + (maxAboveWordmark - minBelowText) * 0.4;
+      } else {
+        restY = minBelowText;
+      }
+    } else {
+      // Desktop/laptop: center cleanly between top edge & bottom wordmark with clear margin for the hint
+      const idealTop = Math.max(92, Math.min(height * 0.21, 185));
+      const maxTop = wordmarkTop - badgeH - 38;
+      restY = Math.max(76, Math.min(idealTop, maxTop));
+    }
+
+    rest = { x: width * 0.5, y: restY };
+
+    // Clamp live badge position back inside safe bounds on resize/orientation change
+    px = Math.max(badgeW * 0.5 + 16, Math.min(width - badgeW * 0.5 - 16, px || rest.x));
+    py = Math.max(64, Math.min(Math.max(120, wordmarkTop - badgeH - 18), py || rest.y));
 
     const baseDist = Math.hypot(rest.x - anchorLeft.x, rest.y - anchorLeft.y);
-    segLen = (baseDist * 1.03) / SEGMENTS;
+    segLen = Math.max(14, (baseDist * 1.03) / SEGMENTS);
     if (!leftNodes.length) {
       leftNodes = makeRope(anchorLeft.x, anchorLeft.y, px - 5, py + 2);
       rightNodes = makeRope(anchorRight.x, anchorRight.y, px + 5, py + 2);
@@ -673,7 +709,24 @@ document.addEventListener('keydown', (e) => {
   }
 
   measure();
+  // Re-measure once webfonts & layout settle so exact corners/wordmark heights are guaranteed!
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      measure();
+      px = rest.x + (prefersReduced ? 0 : 52);
+      py = rest.y - (prefersReduced ? 0 : 10);
+      angle = prefersReduced ? 0 : -0.085;
+    });
+  }
   window.addEventListener('resize', measure, { passive: true });
+
+  // Soft tactile welcome nudge on first hover so users feel it's alive & draggable
+  badge.addEventListener('pointerenter', () => {
+    if (!isDragging && !prefersReduced) {
+      vx += 1.65;
+      angVel -= 0.008;
+    }
+  });
 
   // Pointer drag state (smooth weighted target interpolation)
   let isDragging = false;
@@ -816,9 +869,9 @@ document.addEventListener('keydown', (e) => {
       angVel = Math.max(-MAX_ANG_VEL, Math.min(MAX_ANG_VEL, angVel));
       angle += angVel * dt;
     } else {
-      // Soft calm breeze + slow weighted spring return
-      const breezeX = prefersReduced ? 0 : Math.sin(t * 0.72) * 3.2;
-      const breezeY = prefersReduced ? 0 : Math.cos(t * 0.48) * 1.1;
+      // Noticeable gentle breathing sway so the badge visibly reads as live physics
+      const breezeX = prefersReduced ? 0 : Math.sin(t * 0.78) * 11.5;
+      const breezeY = prefersReduced ? 0 : Math.cos(t * 0.52) * 2.4;
       const fx = (rest.x + breezeX - px) * 0.022;
       const fy = (rest.y + breezeY - py) * 0.028;
 
@@ -836,6 +889,9 @@ document.addEventListener('keydown', (e) => {
     }
 
     angle = Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, angle));
+    // Soft horizontal guard so the swinging card never clips outside narrow mobile screens
+    const halfCard = badgeW * 0.5 + 14;
+    px = Math.max(halfCard, Math.min(width - halfCard, px));
     const deg = (angle * 180) / Math.PI;
 
     const tx = px - badgeW * 0.5;
