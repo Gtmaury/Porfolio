@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F5FA" />
+      <stop offset="100%" stop-color="#E7ECF5" />
+    </linearGradient>
+    <linearGradient id="timerAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+    <filter id="appShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="22" stdDeviation="30" flood-color="#0F172A" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- Outer soft canvas -->
+  <rect width="1280" height="800" fill="url(#bg)" />
+  <circle cx="1120" cy="110" r="240" fill="#6366F1" opacity="0.08" />
+  <circle cx="160" cy="700" r="220" fill="#0F172A" opacity="0.05" />
+
+  <!-- Stylized App Window -->
+  <g filter="url(#appShadow)">
+    <rect x="84" y="64" width="1112" height="672" rx="24" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  </g>
+
+  <!-- Sidebar -->
+  <path d="M84 88 C84 74.745 94.745 64 108 64 L298 64 L298 736 L108 736 C94.745 736 84 725.255 84 712 Z" fill="#F1F5F9" />
+  <line x1="298" y1="64" x2="298" y2="736" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Brand Mark -->
+  <rect x="112" y="96" width="38" height="38" rx="11" fill="#0F172A" />
+  <text x="131" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="600">V</text>
+  <text x="162" y="114" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="18" font-weight="700">Vesper</text>
+  <text x="162" y="131" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11.5" font-weight="500">Life &amp; goal time</text>
+
+  <!-- Sidebar Nav Items -->
+  <rect x="108" y="172" width="166" height="40" rx="11" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <circle cx="130" cy="192" r="5" fill="#4F46E5" />
+  <text x="146" y="197" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="700">Today</text>
+
+  <circle cx="130" cy="238" r="4.5" fill="#94A3B8" />
+  <text x="146" y="243" fill="#475569" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="500">Goals</text>
+
+  <circle cx="130" cy="282" r="4.5" fill="#94A3B8" />
+  <text x="146" y="287" fill="#475569" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="500">Focus</text>
+
+  <circle cx="130" cy="326" r="4.5" fill="#94A3B8" />
+  <text x="146" y="331" fill="#475569" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="500">Plan</text>
+
+  <circle cx="130" cy="370" r="4.5" fill="#94A3B8" />
+  <text x="146" y="375" fill="#475569" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="500">Review</text>
+
+  <!-- Sidebar Bottom Pills -->
+  <rect x="108" y="622" width="76" height="30" rx="8" fill="#0F172A" />
+  <text x="146" y="641" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11" font-weight="700">EN</text>
+  <rect x="192" y="622" width="76" height="30" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="230" y="641" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11" font-weight="600">ES</text>
+  <circle cx="122" cy="686" r="4.5" fill="#10B981" />
+  <text x="135" y="690" fill="#475569" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11.5" font-weight="600">Cloud synced</text>
+
+  <!-- Main Header -->
+  <text x="336" y="122" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.6">Vesper Workspace</text>
+  <text x="336" y="146" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13" font-weight="500">Life Organizer &amp; Goal Time Tracker</text>
+
+  <rect x="1028" y="96" width="130" height="40" rx="12" fill="#0F172A" />
+  <text x="1093" y="121" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13" font-weight="600">+ Log time</text>
+
+  <!-- Focus Timer Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="336" y="178" width="352" height="218" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="336" y="178" width="352" height="6" rx="3" fill="url(#timerAccent)" />
+  </g>
+  <text x="364" y="216" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">FOCUS SESSION</text>
+  <rect x="536" y="200" width="44" height="24" rx="7" fill="#EEF2FF" />
+  <text x="558" y="216" text-anchor="middle" fill="#4F46E5" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="10.5" font-weight="700">25m</text>
+  <rect x="586" y="200" width="44" height="24" rx="7" fill="#F1F5F9" />
+  <text x="608" y="216" text-anchor="middle" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="10.5" font-weight="600">50m</text>
+  <rect x="636" y="200" width="28" height="24" rx="7" fill="#F1F5F9" />
+  <text x="650" y="216" text-anchor="middle" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11" font-weight="700">∞</text>
+
+  <text x="364" y="294" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="56" font-weight="700" letter-spacing="-2">25:00</text>
+  <rect x="364" y="328" width="128" height="40" rx="12" fill="#0F172A" />
+  <text x="428" y="353" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="600">Start Focus</text>
+  <rect x="506" y="335" width="144" height="26" rx="999" fill="#EEF2FF" />
+  <text x="578" y="352" text-anchor="middle" fill="#4F46E5" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11" font-weight="600">Deep Work Goal</text>
+
+  <!-- 4 KPI Stat Cards (Generic Sample Data) -->
+  <g filter="url(#cardShadow)">
+    <rect x="712" y="178" width="212" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <text x="734" y="210" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="12" font-weight="600">Today</text>
+    <text x="734" y="250" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="28" font-weight="700">3h 20m</text>
+    <rect x="734" y="262" width="166" height="5" rx="3" fill="#E2E8F0" />
+    <rect x="734" y="262" width="112" height="5" rx="3" fill="#4F46E5" />
+
+    <rect x="946" y="178" width="212" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <text x="968" y="210" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="12" font-weight="600">This week</text>
+    <text x="968" y="250" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="28" font-weight="700">18h 45m</text>
+    <rect x="968" y="262" width="166" height="5" rx="3" fill="#E2E8F0" />
+    <rect x="968" y="262" width="132" height="5" rx="3" fill="#10B981" />
+
+    <rect x="712" y="296" width="212" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <text x="734" y="328" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="12" font-weight="600">Goals on pace</text>
+    <text x="734" y="368" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="28" font-weight="700">4 / 5</text>
+
+    <rect x="946" y="296" width="212" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <text x="968" y="328" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="12" font-weight="600">Focus streak</text>
+    <text x="968" y="368" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="28" font-weight="700">12 days</text>
+  </g>
+
+  <!-- Action List Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="336" y="422" width="440" height="270" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+  <text x="364" y="458" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="15.5" font-weight="700">Action list</text>
+
+  <rect x="364" y="480" width="384" height="52" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <circle cx="388" cy="506" r="8" stroke="#94A3B8" stroke-width="2" />
+  <text x="410" y="511" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="600">Plan weekly milestones</text>
+  <rect x="668" y="494" width="62" height="24" rx="999" fill="#FEE2E2" />
+  <text x="699" y="510" text-anchor="middle" fill="#DC2626" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="10.5" font-weight="700">High</text>
+
+  <rect x="364" y="544" width="384" height="52" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <circle cx="388" cy="570" r="8" fill="#10B981" />
+  <text x="410" y="575" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="500">Review focus blocks</text>
+  <rect x="668" y="558" width="62" height="24" rx="999" fill="#DBEAFE" />
+  <text x="699" y="574" text-anchor="middle" fill="#2563EB" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="10.5" font-weight="700">Med</text>
+
+  <rect x="364" y="608" width="384" height="52" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <circle cx="388" cy="634" r="8" stroke="#94A3B8" stroke-width="2" />
+  <text x="410" y="639" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="600">Evening journal &amp; reset</text>
+  <rect x="668" y="622" width="62" height="24" rx="999" fill="#ECFDF5" />
+  <text x="699" y="638" text-anchor="middle" fill="#059669" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="10.5" font-weight="700">Low</text>
+
+  <!-- Daily Routines Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="800" y="422" width="358" height="270" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+  <text x="828" y="458" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="15.5" font-weight="700">Daily routines</text>
+
+  <!-- Routine 1 -->
+  <text x="828" y="502" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="600">Morning deep work</text>
+  <text x="1130" y="502" text-anchor="end" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11.5" font-weight="600">5x / wk</text>
+  <circle cx="838" cy="524" r="7" fill="#10B981" /><circle cx="862" cy="524" r="7" fill="#10B981" />
+  <circle cx="886" cy="524" r="7" fill="#10B981" /><circle cx="910" cy="524" r="7" fill="#10B981" />
+  <circle cx="934" cy="524" r="7" fill="#4F46E5" /><circle cx="958" cy="524" r="7" fill="#E2E8F0" /><circle cx="982" cy="524" r="7" fill="#E2E8F0" />
+
+  <!-- Routine 2 -->
+  <text x="828" y="576" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="600">Read &amp; take notes</text>
+  <text x="1130" y="576" text-anchor="end" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11.5" font-weight="600">7x / wk</text>
+  <circle cx="838" cy="598" r="7" fill="#10B981" /><circle cx="862" cy="598" r="7" fill="#10B981" />
+  <circle cx="886" cy="598" r="7" fill="#10B981" /><circle cx="910" cy="598" r="7" fill="#10B981" />
+  <circle cx="934" cy="598" r="7" fill="#10B981" /><circle cx="958" cy="598" r="7" fill="#E2E8F0" /><circle cx="982" cy="598" r="7" fill="#E2E8F0" />
+
+  <!-- Routine 3 -->
+  <text x="828" y="648" fill="#0F172A" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="13.5" font-weight="600">Daily movement</text>
+  <text x="1130" y="648" text-anchor="end" fill="#64748B" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="11.5" font-weight="600">4x / wk</text>
+  <circle cx="838" cy="670" r="7" fill="#10B981" /><circle cx="862" cy="670" r="7" fill="#E2E8F0" />
+  <circle cx="886" cy="670" r="7" fill="#10B981" /><circle cx="910" cy="670" r="7" fill="#10B981" />
+  <circle cx="934" cy="670" r="7" fill="#E2E8F0" /><circle cx="958" cy="670" r="7" fill="#E2E8F0" /><circle cx="982" cy="670" r="7" fill="#E2E8F0" />
+</svg>
